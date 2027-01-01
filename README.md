@@ -48,6 +48,9 @@ Co się dzieje automatycznie:
 2. `postStartCommand` – uruchamia `scripts/codespaces_start.sh`, czyli PLC i dashboard w tle (logi: `/tmp/dp2/plc.log`, `/tmp/dp2/dashboard.log`),
 3. port **8050** jest przekierowywany z etykietą *DP2 HMI Dashboard* i otwiera się w podglądzie; port 5020 (Modbus TCP) zostaje prywatny.
 
+> **Ważne – jak otworzyć dashboard w Codespaces:** nie wpisuj w przeglądarce na swoim komputerze `http://127.0.0.1:8050` (to adres Twojej maszyny, gdzie nic nie działa). Otwórz panel **Ports** (zakładka obok Terminala) i kliknij link przy porcie **8050** – ma postać
+> `https://<nazwa-codespace'a>-8050.app.github.dev`. Dashboard jest też dostępny pod przyciskiem *Open in Browser* / ikoną globusa w panelu Ports. `127.0.0.1:8050` działa tylko przy uruchomieniu lokalnym lub w kontenerze Docker z mapowaniem portu.
+
 Ręczne sterowanie w terminalu Codespace:
 
 ```bash

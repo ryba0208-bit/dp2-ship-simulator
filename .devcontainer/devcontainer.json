@@ -14,7 +14,7 @@
   },
   "postCreateCommand": "pip install -r requirements.txt",
   "postStartCommand": "bash scripts/codespaces_start.sh",
-  "postAttachCommand": "echo 'DP2: dashboard → port 8050 (zakładka Ports), logi → /tmp/dp2/'",
+  "postAttachCommand": "echo \"DP2: otwórz panel Ports → port 8050: https://${CODESPACE_NAME}-8050.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev} (nie http://127.0.0.1:8050 na swoim komputerze); logi: /tmp/dp2/\"",
   "remoteEnv": {
     "DP2_DASH_HOST": "0.0.0.0",
     "DP2_DASH_PORT": "8050",

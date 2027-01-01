@@ -39,3 +39,7 @@ nohup python -m dp2.dashboard > /tmp/dp2/dashboard.log 2>&1 &
 echo $! > /tmp/dp2/dashboard.pid
 
 echo "[dp2] PLC + dashboard wystartowały (port ${DP2_DASH_PORT}); logi w /tmp/dp2/"
+if [[ -n "${CODESPACE_NAME:-}" ]]; then
+  echo "[dp2] Dashboard w Codespaces: https://${CODESPACE_NAME}-${DP2_DASH_PORT}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+  echo "[dp2] (na swoim komputerze NIE otwieraj http://127.0.0.1:${DP2_DASH_PORT} – użyj linku powyżej lub zakładki Ports)"
+fi
