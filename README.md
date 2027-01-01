@@ -60,6 +60,18 @@ kill $(cat /tmp/dp2/plc.pid) $(cat /tmp/dp2/dashboard.pid)   # stop
 python -m pytest -q               # testy (39)
 ```
 
+### Rozwiązywanie problemów w Codespaces
+
+- **„Server not found” / nie można znaleźć serwera** – to prawie zawsze `http://127.0.0.1:8050` wpisane na swoim komputerze. W Codespaces użyj linku `https://<nazwa-codespace>-8050.app.github.dev` z panelu **Ports** (pierwsze otwarcie przekieruje na logowanie GitHub – to normalne dla prywatnych portów Codespaces).
+- **Sprawdź, czy stack żyje** – w terminalu Codespace:
+  ```bash
+  curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8050/   # 200 = działa
+  bash scripts/codespaces_start.sh                                   # restart + diagnostyka
+  tail -20 /tmp/dp2/plc.log /tmp/dp2/dashboard.log
+  ```
+- **Port 8050 nie otwiera się w przeglądarce** – w panelu Ports kliknij prawym na `8050` → *Port Visibility → Public* (albo *Open in Browser*).
+- **Po `git pull` zmiany w `.devcontainer/`** – wykonaj *Codespaces: Rebuild Container* (Command Palette `Ctrl+Shift+P`), żeby kontener wczytał nową konfigurację (np. sshd, atrybuty portów).
+
 ### 2. Lokalnie
 
 ```bash
