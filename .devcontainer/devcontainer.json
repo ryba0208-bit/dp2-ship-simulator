@@ -1,0 +1,33 @@
+{
+  "name": "DP2 Ship Simulator (PLC + HMI)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "forwardPorts": [8050, 5020],
+  "portsAttributes": {
+    "8050": {
+      "label": "DP2 HMI Dashboard",
+      "onAutoForward": "openPreview"
+    },
+    "5020": {
+      "label": "Modbus TCP (PLC)",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postStartCommand": "bash scripts/codespaces_start.sh",
+  "postAttachCommand": "echo 'DP2: dashboard → port 8050 (zakładka Ports), logi → /tmp/dp2/'",
+  "remoteEnv": {
+    "DP2_DASH_HOST": "0.0.0.0",
+    "DP2_DASH_PORT": "8050",
+    "DP2_PLC_HOST": "127.0.0.1",
+    "DP2_PLC_PORT": "5020"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  }
+}

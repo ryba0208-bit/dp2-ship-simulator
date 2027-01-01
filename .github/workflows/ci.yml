@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testy (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Instalacja zależności
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Testy jednostkowe i integracyjne (Modbus TCP)
+        run: python -m pytest -q
+
+      - name: Smoke test – PLC + dashboard HMI
+        run: |
+          set -euo pipefail
+          python -m dp2.modbus_server > plc.log 2>&1 &
+          echo $! > plc.pid
+          DP2_DASH_HOST=127.0.0.1 python -m dp2.dashboard > dashboard.log 2>&1 &
+          echo $! > dashboard.pid
+
+          ok=0
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:8050/ | grep -q "DP2 EKF"; then ok=1; break; fi
+            sleep 1
+          done
+          if [ "$ok" != "1" ]; then
+            echo "Dashboard nie wystartował"; tail -50 plc.log dashboard.log; exit 1
+          fi
+
+          curl -sf http://127.0.0.1:8050/ | grep -q "DP2 EKF & Shallow Water HMI"
+          curl -sf http://127.0.0.1:8050/_dash-layout | grep -q "Stacja DP2"
+          curl -sf http://127.0.0.1:8050/_dash-dependencies | grep -q "interval-update"
+
+          python - <<'PY'
+          from pymodbus.client import ModbusTcpClient
+          from dp2 import config
+
+          c = ModbusTcpClient("127.0.0.1", port=config.PLC_PORT)
+          assert c.connect(), "Brak połączenia z PLC"
+          rr = c.read_holding_registers(0, count=config.REG_COUNT)
+          assert not rr.isError(), "Błąd odczytu rejestrów"
+          risk = rr.registers[config.REG_RISK]
+          assert 0 <= risk <= 100
+          print("Smoke OK: Modbus HR0..23 odczytane, ryzyko =", risk, "%")
+          c.close()
+          PY
+
+          kill "$(cat plc.pid)" "$(cat dashboard.pid)" || true
+
+      - name: Logi serwerów przy błędzie
+        if: failure()
+        run: tail -100 plc.log dashboard.log || true
+
+  docker:
+    name: Build obrazu Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build (bez push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: dp2-ship-simulator:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

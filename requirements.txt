@@ -1,0 +1,11 @@
+# Pinning pymodbus 3.8.6: to ostatnia linia 3.x zgodna z API użytym w kodzie
+# (ModbusSlaveContext + getValues/setValues). W 3.17 usunięto ModbusSlaveContext,
+# więc luźny zakres >=3.8 zerwałby serwer PLC.
+pymodbus==3.8.6
+dash>=4.0,<5
+plotly>=6.0,<8
+requests>=2.31
+numpy>=1.26
+
+# dev / testy
+pytest>=8.0
