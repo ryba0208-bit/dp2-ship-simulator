@@ -1,7 +1,7 @@
 # 🚢 DP2 Ship Simulator – GitHub Edition
 
-[![CI](https://github.com/OWNER/dp2-ship-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/dp2-ship-simulator/actions/workflows/ci.yml)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/dp2-ship-simulator)
+[![CI](https://github.com/ryba0208-bit/dp2-ship-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/ryba0208-bit/dp2-ship-simulator/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ryba0208-bit/dp2-ship-simulator)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 
 Symulator statku z systemem **Dynamic Positioning DP2** przeniesiony z zestawu
